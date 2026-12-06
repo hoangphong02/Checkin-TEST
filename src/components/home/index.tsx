@@ -1,4 +1,6 @@
+import ascendLogo from '@/assets/images/logo.png';
 import { Button, Skeleton, Spinner, StatusBadge } from '@/components/common';
+import { DATE_FORMAT_API } from '@/constants';
 import { env } from '@/config';
 import { useTranslation } from '@/hooks';
 import {
@@ -52,7 +54,7 @@ const HomePage = () => {
 
   const { data, isLoading } = useGetMytimeSheetQuery({
     limit: 0,
-    date: moment(now).format('YYYY-MM-DD'),
+    date: moment(now).format(DATE_FORMAT_API),
   });
   const timeSheet = data?.data?.[0] ?? null;
 
@@ -88,31 +90,57 @@ const HomePage = () => {
 
   return (
     <div className="flex flex-1 flex-col min-h-full bg-bg-main">
-      {/* ── Hero welcome banner ──────────────────────────────────────── */}
-      <div className="relative overflow-hidden border-b border-border-2 bg-bg-card rounded-card">
-        {/* Decorative blobs */}
-        <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-primary/6 blur-3xl" />
-        <div className="pointer-events-none absolute top-8 right-32 h-32 w-32 rounded-full bg-primary/8 blur-2xl" />
+      {/* ── Hero welcome banner (ASCEND Navy · Gold · Sky palette) ───── */}
+      <div className="relative overflow-hidden rounded-card border border-amber-400/20 bg-gradient-to-br from-primary-navy via-primary-navy-hover to-slate-900 shadow-md">
+        {/* Ambient glows & thin gold ring echoing the ASCEND logo */}
+        <div className="pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-amber-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 right-24 size-56 rounded-full bg-sky-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-10 -top-10 size-52 rounded-full border border-amber-300/15" />
 
-        <div className="relative px-6 py-8 md:px-10 md:py-10">
-          {/* Greeting badge */}
-          <div className="mb-3 inline-flex items-center gap-2 rounded-pill border border-primary/20 bg-primary/6 px-3 py-1">
-            <Sparkles className="size-3.5 text-primary" />
-            <span className="text-[11px] font-semibold text-primary">
-              {trans('Welcome to Satek')}
-            </span>
+        <div className="relative flex flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between md:px-9 md:py-9">
+          {/* Left: Badge, Greeting & Subtitle */}
+          <div className="flex flex-col items-start">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-pill border border-amber-300/25 bg-amber-400/10 px-3 py-1">
+              <Sparkles className="size-3.5 text-amber-300" />
+              <span className="text-[11px] font-semibold tracking-wide text-amber-200">
+                {trans('Welcome to ASCEND')}
+              </span>
+            </div>
+
+            <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+              {trans(greetingKey)},{' '}
+              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-primary bg-clip-text text-transparent">
+                {displayName}
+              </span>
+            </h1>
+
+            <p className="mt-2 max-w-lg text-xs md:text-[13px] text-slate-300">
+              {trans('Track your daily work shift and check in quickly.')}
+            </p>
           </div>
 
-          {/* Main greeting */}
-          <h1 className="page-title">
-            {trans(greetingKey)},{' '}
-            <span className="text-primary">{displayName}</span>
-          </h1>
-          <p className="mt-1.5 max-w-lg page-subtitle">
-            {trans(
-              'Manage your Email services, domains, and billing all in one place. What would you like to do today?',
-            )}
-          </p>
+          {/* Right: Today badge & ASCEND emblem */}
+          <div className="flex items-center gap-4 self-start sm:self-center">
+            <div className="flex items-center gap-2 rounded-tile border border-sky-400/25 bg-sky-400/10 px-3.5 py-2 text-xs font-medium text-sky-200">
+              <CalendarDays className="size-4 text-sky-300 shrink-0" />
+              <div className="flex flex-col leading-tight">
+                <span className="text-[10px] uppercase tracking-wider text-sky-300/80">
+                  {trans('Today')}
+                </span>
+                <span className="font-bold text-white tabular-nums">
+                  {formatDate(now)}
+                </span>
+              </div>
+            </div>
+
+            <div className="hidden sm:flex size-16 shrink-0 items-center justify-center rounded-full border border-amber-300/30 bg-primary-navy/70 p-1 shadow-lg">
+              <img
+                src={ascendLogo}
+                alt="ASCEND"
+                className="size-full rounded-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -304,18 +332,6 @@ const HomePage = () => {
           )}
         </div>
       </section>
-
-      {/* ── Footer note ─────────────────────────────────────────────── */}
-      <div className="mt-auto px-6 pb-6 pt-8 md:px-10">
-        <p className="text-center text-[11px] text-text-muted">
-          {trans(
-            '© {{year}} Satek Technology · Customer service management system',
-            {
-              year: new Date().getFullYear(),
-            },
-          )}
-        </p>
-      </div>
     </div>
   );
 };

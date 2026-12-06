@@ -1,4 +1,4 @@
-import satekLogo from '@/assets/images/satek-logo.png';
+import satekLogo from '@/assets/images/logo.png';
 import { ROUTE } from '@/constants';
 import { useAppDispatch } from '@/store/hooks';
 import { toggleMobileSidebar } from '@/store/slices';
