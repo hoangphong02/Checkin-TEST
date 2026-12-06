@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# Get current branch name
+branch=$(git rev-parse --abbrev-ref HEAD)
+
+# Branch name validation regex
+# Required format: dev_{username}_{feature_name}
+# Example: dev_john_add-sidebar
+
+valid_branch_regex="^dev_[a-z0-9]+_[a-z0-9._-]+$|^(master|develop)$"
+
+if ! echo "$branch" | grep -qE "$valid_branch_regex"; then
+    echo "❌ Invalid branch name: $branch"
+    echo ""
+    echo "Branch name must follow this format:"
+    echo "  dev_{username}_{feature_name}"
+    echo ""
+    echo "Rules:"
+    echo "  - Start with 'dev_'"
+    echo "  - Username: lowercase letters/numbers"
+    echo "  - Feature name: lowercase letters/numbers/hyphens/dots"
+    echo ""
+    echo "Examples:"
+    echo "  ✅ dev_john_add-sidebar"
+    echo "  ✅ dev_mary_fix-login-bug"
+    echo "  ✅ dev_alex_update-ui"
+    echo ""
+    echo "Protected branches (allowed):"
+    echo "  ✅ main"
+    echo "  ✅ develop"
+    echo ""
+    exit 1
+fi
+
+exit 0

@@ -1,0 +1,565 @@
+/* Calendar - React Day Picker Styles */
+/* Months container */
+.rdp-months {
+  @apply space-y-4;
+}
+
+/* Month container */
+.rdp-month {
+  @apply space-y-4;
+}
+
+/* Caption (month/year header) */
+.rdp-caption {
+  @apply relative mb-4 flex items-center justify-center pt-1;
+}
+
+.rdp-caption_label {
+  @apply text-sm font-medium;
+}
+
+/* Navigation buttons */
+.rdp-nav {
+  @apply flex items-center space-x-1;
+}
+
+.rdp-nav_button_previous {
+  @apply absolute left-1;
+}
+
+.rdp-nav_button_next {
+  @apply absolute right-1;
+}
+
+/* Table */
+.rdp-table {
+  @apply w-full border-collapse;
+}
+
+/* Header row */
+.rdp-head_row {
+  @apply flex justify-start gap-0;
+}
+
+.rdp-head_cell {
+  @apply m-0 box-border flex h-9 w-9 min-w-[36px] max-w-[36px] items-center justify-center p-0 text-center text-[0.8rem] font-normal text-gray-500;
+}
+
+/* Body rows */
+.rdp-row {
+  @apply mb-0 ml-4 mr-0 mt-0 flex w-full justify-start gap-0 p-0;
+}
+
+.rdp-cell {
+  @apply relative m-0 box-border h-9 w-9 min-w-[36px] max-w-[36px] p-0 pl-2 pr-0 text-center text-sm focus-within:relative focus-within:z-20;
+}
+
+/* Day button */
+.rdp-day {
+  @apply h-9 w-9 rounded-md p-0 pl-2 pr-0 font-normal transition-colors hover:bg-gray-100;
+}
+
+/* Selected day */
+.rdp-day_selected {
+  @apply bg-blue-600 font-semibold text-white hover:bg-blue-700 focus:bg-blue-600 focus:text-white;
+}
+
+/* Date range styles */
+.rdp-day_range_start,
+button.rdp-day_range_start,
+.rdp-day.rdp-day_range_start,
+button.rdp-day.rdp-day_range_start {
+  border-radius: 0.375rem !important; /* bo tròn 4 góc */
+  background-color: #2563eb !important; /* blue-600 */
+  color: white !important;
+}
+
+.rdp-day_range_start:hover,
+button.rdp-day_range_start:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+}
+
+.rdp-day_range_end,
+button.rdp-day_range_end,
+.rdp-day.rdp-day_range_end,
+button.rdp-day.rdp-day_range_end {
+  border-radius: 0.375rem !important; /* bo tròn 4 góc */
+  background-color: #2563eb !important; /* blue-600 */
+  color: white !important;
+}
+
+.rdp-day_range_end:hover,
+button.rdp-day_range_end:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+}
+
+.rdp-day_range_middle,
+button.rdp-day_range_middle,
+.rdp-day.rdp-day_range_middle,
+button.rdp-day.rdp-day_range_middle {
+  border-radius: 0.375rem !important; /* bo tròn 4 góc */
+  background-color: #dbeafe !important; /* blue-100 - màu xanh nhạt */
+  color: #1e3a8a !important; /* blue-900 - chữ xanh đậm */
+}
+
+.rdp-day_range_middle:hover,
+button.rdp-day_range_middle:hover {
+  background-color: #bfdbfe !important; /* blue-200 - xanh nhạt hơn khi hover */
+}
+
+/* Đảm bảo thẻ td không bao giờ có viền hay nền, tránh hiện hộp chữ nhật vuông sắc cạnh */
+td.rdp-day,
+td.rdp-cell,
+td.rdp-today,
+.range-calendar td.rdp-day,
+.range-calendar td.rdp-cell,
+.range-calendar td.rdp-today {
+  border: none !important;
+  background: transparent !important;
+  outline: none !important;
+}
+
+/* Today's date button (chỉ áp dụng border và background lên button để bo góc mượt mà) */
+.rdp-today:not(.rdp-selected) .rdp-day_button,
+.rdp-today:not(.rdp-selected) button,
+button.rdp-day_today:not(.rdp-day_selected),
+.range-calendar .rdp-today:not(.rdp-selected) .rdp-day_button,
+.range-calendar .rdp-today:not(.rdp-selected) button {
+  background-color: #eff6ff !important; /* blue-50 */
+  color: #2563eb !important; /* blue-600 */
+  font-weight: 700 !important;
+  border: 1.5px solid #3b82f6 !important; /* blue-500 */
+  border-radius: 8px !important; /* bo tròn góc 8px */
+  box-sizing: border-box !important;
+}
+
+.rdp-today:not(.rdp-selected) .rdp-day_button:hover,
+.rdp-today:not(.rdp-selected) button:hover,
+button.rdp-day_today:not(.rdp-day_selected):hover,
+.range-calendar .rdp-today:not(.rdp-selected) .rdp-day_button:hover,
+.range-calendar .rdp-today:not(.rdp-selected) button:hover {
+  background-color: #dbeafe !important; /* blue-100 */
+  color: #1d4ed8 !important; /* blue-700 */
+  border-color: #2563eb !important;
+}
+
+/* Outside month days */
+.rdp-day_outside {
+  @apply text-gray-400 opacity-50;
+}
+
+.rdp-day_outside[aria-selected] {
+  @apply bg-blue-100 text-blue-900 opacity-100;
+}
+
+/* Disabled days */
+.rdp-day_disabled {
+  @apply cursor-not-allowed text-gray-300 opacity-40 hover:bg-transparent;
+}
+
+/* Hidden days */
+.rdp-day_hidden {
+  @apply invisible;
+}
+
+/* Calendar disabled modifier */
+.rdp-day[data-disabled] {
+  color: #d1d5db !important;
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  /* pointer-events: none !important; */
+}
+.range-calendar {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.range-calendar .rdp-month {
+  padding: 12px;
+  padding-left: 8px;
+}
+.range-calendar .rdp-day_button {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.range-calendar .rdp-month_caption {
+  height: auto;
+}
+.range-calendar .rdp-day {
+  padding-left: 4px;
+  padding-bottom: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+.range-calendar .rdp-selected {
+  font-size: 15px;
+}
+.range-calendar .rdp-range_start button {
+  background-color: #2563eb !important;
+  border-radius: 8px;
+  border: none;
+  color: white;
+}
+.range-calendar .rdp-range_end button {
+  background-color: #2563eb !important;
+  border-radius: 8px;
+  border: none;
+  color: white;
+}
+
+.range-calendar .rdp-caption_label {
+  font-weight: 600;
+  font-size: 15px;
+  display: none;
+}
+
+.range-calendar .rdp-nav {
+  margin-top: 16px !important;
+  height: 20px;
+}
+
+/* Selected day in range-calendar & day_single */
+.range-calendar .rdp-selected,
+.range-calendar .day_single .rdp-selected {
+  background: transparent;
+}
+
+.range-calendar .rdp-selected button,
+.range-calendar .day_single .rdp-selected button,
+.range-calendar .rdp-selected .rdp-day_button,
+.range-calendar .day_single .rdp-selected .rdp-day_button {
+  background-color: #2563eb !important; /* blue-600 */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+.range-calendar .rdp-selected button:hover,
+.range-calendar .day_single .rdp-selected button:hover,
+.range-calendar .rdp-selected .rdp-day_button:hover,
+.range-calendar .day_single .rdp-selected .rdp-day_button:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+  color: #ffffff !important;
+}
+
+/* Today's date in range-calendar & day_single (khi chưa được chọn) */
+.range-calendar .rdp-today:not(.rdp-selected) button,
+.range-calendar .rdp-today:not(.rdp-selected) .rdp-day_button,
+.range-calendar .rdp-day_today:not(.rdp-day_selected) button,
+.range-calendar .rdp-day_today:not(.rdp-day_selected) .rdp-day_button {
+  background-color: #eff6ff !important; /* blue-50 */
+  color: #2563eb !important; /* blue-600 */
+  font-weight: 700 !important;
+  border: 1.5px solid #3b82f6 !important; /* blue-500 border rõ nét */
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+.range-calendar .rdp-today:not(.rdp-selected) button:hover,
+.range-calendar .rdp-today:not(.rdp-selected) .rdp-day_button:hover,
+.range-calendar .rdp-day_today:not(.rdp-day_selected) button:hover,
+.range-calendar .rdp-day_today:not(.rdp-day_selected) .rdp-day_button:hover {
+  background-color: #dbeafe !important; /* blue-100 */
+  color: #1d4ed8 !important;
+  border-color: #2563eb !important;
+}
+
+/* Today's date khi được chọn (vừa là hôm nay vừa được chọn) */
+.range-calendar .rdp-today.rdp-selected button,
+.range-calendar .rdp-today.rdp-selected .rdp-day_button,
+.range-calendar .rdp-day_today.rdp-day_selected button,
+.range-calendar .rdp-day_today.rdp-day_selected .rdp-day_button {
+  background-color: #2563eb !important; /* blue-600 */
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 0 2px #93c5fd !important; /* blue-300 ring */
+  border-radius: 8px !important;
+  border: none !important;
+}
+.range-calendar .rdp-button_previous,
+.range-calendar .rdp-button_next {
+  height: 20px;
+}
+.range-calendar .rdp-button_previous svg,
+.range-calendar .rdp-button_next svg {
+  height: 20px;
+  fill: grey;
+}
+
+.range-calendar .rdp-day[data-disabled='true'] {
+  position: relative;
+}
+
+.range-calendar .rdp-day[data-disabled='true']::after {
+  /* content: attr(data-tooltip); */
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  color: white;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.range-calendar .rdp-day[data-disabled='true']:hover::after {
+  opacity: 1;
+}
+
+.range-calendar .rdp-month {
+  position: relative;
+}
+.range-calendar .rdp-nav {
+  position: absolute;
+  top: 0px;
+  right: 12px;
+}
+.range-calendar .rdp-weekday {
+  padding-bottom: 12px;
+  font-weight: 400;
+  font-size: 12px;
+  color: grey;
+}
+
+/* Today Filter Calendar - Selected day */
+.today-filter-calendar .today-filter-selected {
+  background-color: #2563eb !important; /* blue-600 */
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.today-filter-calendar .today-filter-selected:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+}
+
+/* Today's date in today-filter-calendar */
+.today-filter-calendar .rdp-today,
+.today-filter-calendar .rdp-day_today {
+  background-color: #dbeafe !important; /* blue-100 */
+  color: #1e3a8a !important; /* blue-900 */
+  font-weight: 600 !important;
+}
+
+.today-filter-calendar .rdp-today:hover,
+.today-filter-calendar .rdp-day_today:hover {
+  background-color: #bfdbfe !important; /* blue-200 */
+}
+
+/* Selected day that is also today */
+.today-filter-calendar .rdp-today.today-filter-selected,
+.today-filter-calendar .rdp-day_today.today-filter-selected {
+  background-color: #2563eb !important; /* blue-600 */
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+.today-filter-calendar .rdp-today.today-filter-selected:hover,
+.today-filter-calendar .rdp-day_today.today-filter-selected:hover {
+  background-color: #1d4ed8 !important; /* blue-700 */
+}
+
+/* FullCalendar - Remove border below day header row */
+.fc-col-header-cell,
+.fc-col-header {
+  border-bottom: none !important;
+}
+.fc-theme-standard .fc-scrollgrid {
+  border: none !important;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-right: none !important;
+}
+.fc-h-event {
+  border: unset !important;
+}
+
+.fc-daygrid-event-harness {
+  padding: 2px !important;
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+  background-color: #dbeafe !important; /* blue-100 */
+  color: #1e3a8a !important; /* blue-900 */
+  font-weight: 600 !important;
+}
+
+/* Hide events beyond the 4th one for non-expanded cells */
+/* This ensures only expanded cells show all events */
+.fc-day:not(.expanded-cell)
+  .fc-daygrid-day-events
+  .fc-daygrid-event-harness:nth-child(n + 5) {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide the "more" link when cell is expanded (if it exists) */
+.fc-day.expanded-cell .fc-daygrid-more-link {
+  display: none !important;
+}
+
+/* Hide FullCalendar popover completely but keep it in DOM to avoid errors */
+.fc-more-popover,
+.fc-popover {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  /* Keep display: block so getBoundingClientRect works */
+}
+
+/* Style for custom collapse button and more button */
+.custom-collapse-btn,
+.custom-more-btn {
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  text-align: left;
+  transition: all 0.2s;
+  display: block;
+  order: 1;
+}
+
+.custom-collapse-btn:hover,
+.custom-more-btn:hover {
+  color: #374151;
+}
+
+/* Expanded cell styles - allow cell to grow */
+.fc-day.expanded-cell {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+.fc-day.expanded-cell .fc-daygrid-day-frame {
+  height: auto !important;
+  min-height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure events container comes before buttons */
+.fc-daygrid-day-frame {
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+}
+
+/* Actions container - holds both more button and plus button */
+.day-cell-actions-container {
+  order: 999; /* Ensure it's at the end */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* Plus button container positioning */
+.day-cell-plus-btn-container {
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s;
+  order: 2;
+  margin-left: auto;
+}
+
+/* Show plus button on day cell hover */
+.fc-day:hover .day-cell-plus-btn-container {
+  opacity: 1;
+}
+
+.fc-daygrid-day-events {
+  margin-bottom: unset !important;
+  flex: 1;
+  order: 1;
+}
+
+/* Show all events in expanded cells - override the hiding rule */
+.fc-day.expanded-cell
+  .fc-daygrid-day-events
+  .fc-daygrid-event-harness:nth-child(n + 5) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  height: auto !important;
+  margin: 2px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+/* Draggable tasks styling */
+.draggable-task {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.draggable-task:active {
+  opacity: 0.7;
+  cursor: grabbing !important;
+}
+
+/* When dragging */
+.fc-event-dragging {
+  opacity: 0.7;
+  z-index: 1000;
+}
+
+/* Drop zone highlighting */
+.fc-day.fc-day-active {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* External drag helper */
+.fc-event.fc-dragging {
+  cursor: grabbing;
+  opacity: 0.8;
+}
+
+/* Ensure calendar container and sidebar have same height */
+.calendar-wrapper {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+}
+
+.calendar-sidebar-wrapper {
+  height: 100%;
+}
+
+.calendar-sidebar-wrapper > div {
+  height: var(--calendar-height, auto);
+}
+
+/* DayPicker dropdown select height constraints */
+.range-calendar select,
+.rdp-dropdown select,
+.rdp-dropdown_month select,
+.rdp-dropdown_year select,
+.rdp-dropdown_root,
+.rdp-caption_dropdowns select {
+  max-height: 100px !important;
+  overflow-y: auto !important;
+}
+
+.rdp-dropdowns {
+  display: flex;
+  gap: 4px;
+}

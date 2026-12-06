@@ -1,0 +1,491 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+@plugin "@tailwindcss/typography";
+@import './styles/calendar.css';
+
+@theme {
+  /* Brand Core / Primary Colors */
+  --color-primary: #ff8a00;
+  --color-primary-hover: #e67a00;
+  --color-primary-orange: #ff8a00;
+  --color-primary-orange-hover: #e67a00;
+  --color-primary-navy: #0f172a;
+  --color-primary-navy-hover: #1e293b;
+  --color-primary-dark: #0f172a;
+  --color-primary-text: #0f172a;
+
+  /* Status Colors */
+  --color-status-overdue: #ef4444;
+  --color-status-active: #10b981;
+  --color-status-pending: #f59e0b;
+
+  /* Backgrounds & Surfaces */
+  --color-bg-app: #f7f7f6;
+  --color-bg-main: #f8fafc;
+  --color-bg-card: #f8f8f8;
+  --color-bg-header-table: #ececec;
+  --color-bg-header: #f9fafb;
+  --color-bg-muted: #f4f4f5;
+  --color-bg-backdrop: #737880;
+  --color-neutral-surface: #f5f5f5;
+
+  /* Buttons & Action Colors */
+  --color-btn-dark: #1c1c1e;
+
+  /* Control Dots / Indicators */
+  --color-dot-red: #ff5f56;
+  --color-dot-yellow: #ffbd2e;
+  --color-dot-green: #27c93f;
+
+  /* Text Colors */
+  --color-text-secondary: #667586;
+  --color-text-muted: #94a3b8;
+  --color-text-black: #121517;
+  --color-text-blue: #0369a1;
+
+  /* Border & Grays */
+  --color-gray-1: #24292f;
+  --color-gray-3: #4c5b67;
+  --color-border-1: #d1d5db;
+  --color-border-2: #e2e8f0;
+  --color-border-3: #e0f2fe;
+  --color-border-input: #c1c4c6;
+
+  /* Tag Colors */
+  --color-tag-green: #10b981;
+
+  /* Code Syntax on Dark Surfaces */
+  --color-code-tag: #f472b6;
+  --color-code-attribute: #4ade80;
+  --color-code-string: #fbbf24;
+
+  /* Custom Animations (Tailwind v4) */
+  --animate-fade-in: fade-in 0.3s ease-out forwards;
+  --animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+  --animate-slide-in-left: slide-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+  --animate-scale-up: scale-up 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up-fade: slide-up-fade 0.35s cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
+  --animate-pop-in: pop-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-check-bounce: check-bounce 0.45s
+    cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+
+  /* Font Family */
+  --font-sans:
+    'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Border Radius Tokens */
+  --radius-card: 0.75rem; /* 12px -> rounded-card */
+  --radius-tile: 0.375rem; /* 6px  -> rounded-tile */
+  --radius-field: 0.5rem; /* 8px  -> rounded-field */
+  --radius-pill: 9999px; /* full -> rounded-pill */
+
+  /* Crisp Thin Shadows */
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-sm:
+    0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-md:
+    0 2px 6px -1px rgba(0, 0, 0, 0.06), 0 1px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg:
+    0 4px 12px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 8px 20px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   CUSTOM UTILITIES FOR ADMIN & CORE LAYOUT (TYPOGRAPHY & DATA TABLES)
+   ========================================================================== */
+@utility page-title {
+  @apply text-2xl md:text-3xl font-black tracking-tight text-primary-navy;
+}
+
+@utility page-subtitle {
+  @apply text-xs md:text-[13px] font-normal text-slate-500;
+}
+
+@utility page-eyebrow {
+  @apply text-[11px] font-bold uppercase tracking-wider text-slate-400;
+}
+
+@utility section-title {
+  @apply text-sm md:text-base font-bold text-primary-navy;
+}
+
+@utility section-subtitle {
+  @apply text-xs font-normal text-slate-500;
+}
+
+@utility table-header-cell {
+  @apply text-[11px] font-bold uppercase tracking-wider text-slate-500 select-none;
+}
+
+@utility stat-number {
+  @apply text-2xl md:text-[26px] font-black tracking-tight text-slate-900 tabular-nums;
+}
+
+@utility stat-label {
+  @apply text-[11px] font-bold uppercase tracking-wider text-slate-400;
+}
+
+@utility stat-subtext {
+  @apply text-[11px] font-normal text-slate-400;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Khử bù trừ margin/padding dư thừa của react-remove-scroll khi html đã giữ chỗ scrollbar-gutter */
+html body[data-scroll-locked],
+html body.with-scroll-bars-hidden {
+  margin-right: 0px !important;
+  padding-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+html body[data-scroll-locked] .right-scroll-bar-position,
+html body[data-scroll-locked] .width-before-scroll-bar {
+  right: 0px !important;
+  margin-right: 0px !important;
+}
+
+:root {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: var(--color-primary-text);
+  background-color: var(--color-bg-main);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  pointer-events: all !important;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+/* Sidebar — hidden scrollbar (scroll still works) */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
+
+.sidebar-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Hidden scrollbar utility (scroll still works) */
+.scrollbar-none,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.loading-inner {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.loading-progress {
+  height: 2px;
+  width: 190px;
+  position: relative;
+  transition: all 0.5s ease-out;
+}
+
+.loading-progress::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 30px;
+  background-color: #0b3c5d;
+  transition: all 0.5s ease-out;
+  animation: loading 1s ease-in-out infinite;
+}
+
+.spinner {
+  display: inline-block;
+  stroke-width: 3;
+  stroke-linecap: round;
+  background: none;
+  vertical-align: middle;
+
+  .path {
+    fill: none;
+    stroke: #f2f2f2;
+  }
+
+  .active-path {
+    fill: none;
+    transform-origin: 50% 50%;
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: 0;
+    animation:
+      spinner-wipe 1.5s ease-in-out infinite,
+      spinner-rotate 2s linear infinite;
+  }
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: none;
+}
+
+input[type='password']::-ms-reveal {
+  display: none;
+}
+
+@keyframes loading {
+  from {
+    width: 0;
+    margin-left: 0;
+  }
+
+  50% {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  to {
+    width: 0;
+    margin-left: 100%;
+  }
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(1turn);
+    -webkit-transform: rotate(1turn);
+    -moz-transform: rotate(1turn);
+    -ms-transform: rotate(1turn);
+    -o-transform: rotate(1turn);
+  }
+}
+
+@keyframes spinner-wipe {
+  0% {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -40px;
+  }
+
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -120px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-1rem);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-up {
+  from {
+    opacity: 0;
+    margin-top: -8px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================================================
+   Z-INDEX STACKING STANDARDS
+   ========================================================================== */
+
+[data-radix-popper-content-wrapper],
+.react-select-menu-portal {
+  z-index: 1000 !important;
+}
+
+body:has([data-modal-dialog]) [data-radix-popper-content-wrapper],
+body:has([data-modal-dialog]) .react-select-menu-portal,
+body:has([data-modal-dialog]) .rdp-months,
+body:has([data-radix-dialog-overlay]) [data-radix-popper-content-wrapper],
+body:has([data-radix-dialog-overlay]) .react-select-menu-portal,
+body:has([data-radix-dialog-overlay]) .rdp-months {
+  z-index: 10050 !important;
+}
+
+/* ==========================================================================
+   PROSEMIRROR / RICH TEXT EDITOR TYPOGRAPHY (TAILWIND PREFLIGHT OVERRIDES)
+   ========================================================================== */
+.ProseMirror {
+  font-synthesis: style weight;
+}
+
+.ProseMirror h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.ProseMirror h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.ProseMirror h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.ProseMirror em,
+.ProseMirror i {
+  font-style: italic;
+}
+
+.ProseMirror strong,
+.ProseMirror b {
+  font-weight: 700;
+}
+
+.ProseMirror u {
+  text-decoration: underline;
+}
+
+.ProseMirror s,
+.ProseMirror del,
+.ProseMirror strike {
+  text-decoration: line-through;
+}
