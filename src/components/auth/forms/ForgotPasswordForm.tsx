@@ -1,4 +1,4 @@
-import { ROUTE } from '@/constants';
+import { APP_BASE_PATH, ROUTE } from '@/constants';
 import { Button, Spinner } from '@/components/common';
 import { useTranslation } from '@/hooks';
 import { useForgotPasswordMutation } from '@/store/api';
@@ -36,7 +36,7 @@ export const ForgotPasswordForm: FC<ForgotPasswordFormProps> = ({
     try {
       await forgotPasswordMutation({
         email: values.email,
-        reseturl: `${window.location.origin}${ROUTE.AUTH_RESET}`,
+        reseturl: `${window.location.origin}${APP_BASE_PATH}${ROUTE.AUTH_RESET}`,
       }).unwrap();
       toast.success(
         trans('Liên kết đặt lại mật khẩu đã được gửi đến email của bạn.'),

@@ -14,6 +14,7 @@ import { store } from './store';
 // Create a new router instance
 const router = createRouter({
   routeTree,
+  basepath: import.meta.env.BASE_URL,
   context: {
     auth: {
       isAuthenticated: false,

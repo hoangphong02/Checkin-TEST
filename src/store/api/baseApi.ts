@@ -1,4 +1,4 @@
-import { AUTH_STORAGE_KEYS } from '@/constants';
+import { APP_BASE_PATH, AUTH_STORAGE_KEYS, ROUTE } from '@/constants';
 import { env } from '@/config';
 import { logout } from '@/store/slices';
 import type { LoginResponse } from '@/types';
@@ -125,11 +125,12 @@ const baseQueryWithReauth: BaseQueryFn<
         // Clear auth state and redirect to login
         api.dispatch(logout());
         api.dispatch(baseApi.util.resetApiState());
+        const authPath = `${APP_BASE_PATH}${ROUTE.AUTH}`;
         if (
           typeof window !== 'undefined' &&
-          window.location.pathname !== '/auth'
+          window.location.pathname !== authPath
         ) {
-          window.location.href = '/auth';
+          window.location.href = authPath;
         }
       }
     }

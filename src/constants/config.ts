@@ -1,5 +1,7 @@
 const BASE_URL = import.meta.env.BASE_URL;
 
+export const APP_BASE_PATH = BASE_URL.replace(/\/$/, '');
+
 export const CONFIG = {
   LOGO: `${BASE_URL}favicon.svg`,
   BRAND_LOGO: `${BASE_URL}images/logo.png`,
