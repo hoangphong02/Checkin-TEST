@@ -53,6 +53,6 @@ export default defineConfig({
         },
       },
     },
-    manifest: true,
+    // manifest: true,
   },
 });
