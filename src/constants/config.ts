@@ -5,9 +5,7 @@ export const APP_BASE_PATH = BASE_URL.replace(/\/$/, '');
 export const CONFIG = {
   LOGO: `${BASE_URL}favicon.svg`,
   BRAND_LOGO: `${BASE_URL}images/logo.png`,
-  SATEK_LOGO: `${BASE_URL}images/satek-logo.png`,
   LOGO_ANIMATED: `${BASE_URL}icons/logo-animated.svg`,
-  SATEK_WALLET_ICON: `${BASE_URL}icons/satek-wallet-icon.png`,
   NO_AVATAR: `${BASE_URL}images/no-avatar.webp`,
   LOCALE_VI: `${BASE_URL}images/locale-VI.png`,
   LOCALE_EN: `${BASE_URL}images/locale-EN.jpg`,
