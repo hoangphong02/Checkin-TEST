@@ -1,9 +1,15 @@
+const BASE_URL = import.meta.env.BASE_URL;
+
 export const CONFIG = {
-  LOGO: '/favicon.svg',
-  NO_AVATAR: '/images/no-avatar.webp',
-  LOCALE_VI: '/images/locale-VI.png',
-  LOCALE_EN: '/images/locale-EN.jpg',
-  NO_IMAGE: '/images/no-image.png',
+  LOGO: `${BASE_URL}favicon.svg`,
+  BRAND_LOGO: `${BASE_URL}images/logo.png`,
+  SATEK_LOGO: `${BASE_URL}images/satek-logo.png`,
+  LOGO_ANIMATED: `${BASE_URL}icons/logo-animated.svg`,
+  SATEK_WALLET_ICON: `${BASE_URL}icons/satek-wallet-icon.png`,
+  NO_AVATAR: `${BASE_URL}images/no-avatar.webp`,
+  LOCALE_VI: `${BASE_URL}images/locale-VI.png`,
+  LOCALE_EN: `${BASE_URL}images/locale-EN.jpg`,
+  NO_IMAGE: `${BASE_URL}images/no-image.png`,
 };
 
 export const DATE_FORMAT_DISPLAY = 'DD/MM/YYYY';

@@ -1,5 +1,5 @@
+import { CONFIG } from '@/constants';
 import { useEffect, useState } from 'react';
-import logoAnimated from '@/assets/icons/logo-animated.svg';
 
 interface SiteLogoFullscreenProps {
   autoCloseDelay?: number;
@@ -45,9 +45,8 @@ export const SiteLogoFullscreen = ({
       } ${className}`}
     >
       <div className="flex flex-col items-center justify-center p-6 text-center max-w-xl w-full">
-        {/* Dùng biến logoAnimated đã import */}
         <img
-          src={logoAnimated}
+          src={CONFIG.LOGO_ANIMATED}
           alt="Site Logo"
           className="w-40 md:w-50 lg:w-60 h-auto aspect-71/55 drop-shadow-md"
         />

@@ -1,6 +1,5 @@
-import ascendLogo from '@/assets/images/logo.png';
 import { Button, Skeleton, Spinner, StatusBadge } from '@/components/common';
-import { DATE_FORMAT_API } from '@/constants';
+import { CONFIG, DATE_FORMAT_API } from '@/constants';
 import { env } from '@/config';
 import { useTranslation } from '@/hooks';
 import {
@@ -135,7 +134,7 @@ const HomePage = () => {
 
             <div className="hidden sm:flex size-16 shrink-0 items-center justify-center rounded-full border border-amber-300/30 bg-primary-navy/70 p-1 shadow-lg">
               <img
-                src={ascendLogo}
+                src={CONFIG.BRAND_LOGO}
                 alt="ASCEND"
                 className="size-full rounded-full object-cover"
               />

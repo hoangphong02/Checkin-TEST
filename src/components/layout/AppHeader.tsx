@@ -1,5 +1,4 @@
-import satekLogo from '@/assets/images/logo.png';
-import { ROUTE } from '@/constants';
+import { CONFIG, ROUTE } from '@/constants';
 import { useAppDispatch } from '@/store/hooks';
 import { toggleMobileSidebar } from '@/store/slices';
 import { Link } from '@tanstack/react-router';
@@ -30,7 +29,7 @@ export const AppHeader: FC = () => {
           className="flex items-center select-none transition-opacity hover:opacity-90"
         >
           <img
-            src={satekLogo}
+            src={CONFIG.BRAND_LOGO}
             alt="SATEK"
             className="h-6 w-auto object-contain"
           />
