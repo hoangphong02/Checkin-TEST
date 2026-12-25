@@ -14,7 +14,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  base: '/checkin-test/',
+  base: '/Checkin-TEST/',
   server: {
     host: true,
     port: 5173,
